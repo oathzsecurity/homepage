@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OATHZ — Smart. Secure.</title>
+    <meta name="description" content="Smart. Secure. A revolution in tool security is coming. Get notified." />
+
+    <style>
+      :root {
+        --bg: #05070b;
+        --card: rgba(255, 255, 255, 0.06);
+        --card2: rgba(255, 255, 255, 0.03);
+        --border: rgba(255, 255, 255, 0.10);
+        --text: rgba(255, 255, 255, 0.92);
+        --muted: rgba(255, 255, 255, 0.65);
+        --muted2: rgba(255, 255, 255, 0.45);
+        --accent: rgba(255, 255, 255, 0.92);
+        --shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
+        --radius: 20px;
+      }
+
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        color: var(--text);
+        background: radial-gradient(900px 600px at 20% 20%, rgba(255,255,255,0.10), transparent 60%),
+                    radial-gradient(900px 600px at 80% 30%, rgba(255,255,255,0.07), transparent 55%),
+                    radial-gradient(1100px 700px at 50% 85%, rgba(255,255,255,0.06), transparent 60%),
+                    var(--bg);
+        overflow-x: hidden;
+      }
+
+      .wrap {
+        min-height: 100%;
+        display: grid;
+        place-items: center;
+        padding: 56px 20px;
+      }
+
+      .shell {
+        width: 100%;
+        max-width: 980px;
+      }
+
+      .topline {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 10px 2px 26px;
+        color: var(--muted2);
+        font-size: 13px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .card {
+        position: relative;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        background: linear-gradient(180deg, var(--card), var(--card2));
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        background: radial-gradient(800px 220px at 50% 0%, rgba(255,255,255,0.18), transparent 55%);
+        pointer-events: none;
+      }
+
+      .inner {
+        position: relative;
+        padding: 36px 26px 30px;
+        display: grid;
+        gap: 22px;
+      }
+
+      @media (min-width: 760px) {
+        .inner { padding: 56px 56px 44px; }
+      }
+
+      .heroBrand {
+        display: grid;
+        justify-items: center;
+        gap: 12px;
+        padding-top: 2px;
+        padding-bottom: 10px;
+      }
+
+      .heroText {
+        display: grid;
+        justify-items: center;
+        gap: 4px;
+        text-align: center;
+      }
+
+      .heroText .name {
+        font-size: 18px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: rgba(255,255,255,0.85);
+      }
+
+      .heroText .slogan {
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(28px, 3.6vw, 44px);
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+        text-align: center;
+      }
+
+      .sub {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.65;
+        color: var(--muted);
+        max-width: 64ch;
+        text-align: center;
+        justify-self: center;
+      }
+
+      .formRow {
+        margin-top: 6px;
+        display: grid;
+        gap: 12px;
+      }
+
+      @media (min-width: 760px) {
+        .formRow {
+          grid-template-columns: 1fr auto;
+          align-items: center;
+        }
+      }
+
+      .input {
+        width: 100%;
+        padding: 14px 14px;
+        border-radius: 14px;
+        border: 1px solid rgba(255,255,255,0.16);
+        background: rgba(0,0,0,0.25);
+        color: var(--text);
+        outline: none;
+        font-size: 15px;
+      }
+
+      .input::placeholder { color: rgba(255,255,255,0.40); }
+      .input:focus {
+        border-color: rgba(255,255,255,0.34);
+        box-shadow: 0 0 0 4px rgba(255,255,255,0.06);
+      }
+
+      .btn {
+        padding: 14px 16px;
+        border-radius: 14px;
+        border: 1px solid rgba(255,255,255,0.18);
+        background: rgba(255,255,255,0.92);
+        color: rgba(0,0,0,0.92);
+        font-weight: 700;
+        cursor: pointer;
+        font-size: 15px;
+        transition: transform 120ms ease, opacity 120ms ease;
+        white-space: nowrap;
+      }
+
+      .btn:hover { transform: translateY(-1px); }
+      .btn:active { transform: translateY(0px); opacity: 0.92; }
+
+      .btn[disabled] {
+        opacity: 0.55;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .fineprint {
+        margin: 0;
+        font-size: 12px;
+        color: rgba(255,255,255,0.44);
+        text-align: center;
+      }
+
+      .status {
+        margin: 0;
+        font-size: 13px;
+        color: rgba(255,255,255,0.70);
+        min-height: 1.2em;
+        text-align: center;
+      }
+
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 16px 2px 0;
+        color: rgba(255,255,255,0.35);
+        font-size: 12px;
+      }
+
+      a { color: rgba(255,255,255,0.60); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+
+      .grain {
+        pointer-events: none;
+        position: fixed;
+        inset: 0;
+        opacity: 0.10;
+        mix-blend-mode: overlay;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="grain"></div>
+
+    <div class="wrap">
+      <div class="shell">
+        <div class="topline">
+          <div>OATHZ SECURITY</div>
+          <div>AUSTRALIA</div>
+        </div>
+
+        <div class="card">
+          <div class="inner">
+            <div class="heroBrand">
+              <div class="heroText">
+                <div class="name">OATHZ</div>
+                <div class="slogan">Smart. Secure</div>
+              </div>
+            </div>
+
+            <h1><strong>A Revolution in Tool Security is Coming.</strong></h1>
+            <p class="sub">
+              Subscribe for early access to the launch of TRACKBLOCK.
+            </p>
+
+            <!-- ✅ LIVE FORM (Formspree) -->
+            <form
+              id="notifyForm"
+              class="formRow"
+              action="https://formspree.io/f/xykkekqz"
+              method="POST"
+              autocomplete="on"
+            >
+              <input
+                id="email"
+                class="input"
+                type="email"
+                name="email"
+                placeholder="Enter your email"
+                autocomplete="email"
+                required
+              />
+              <button id="submitBtn" class="btn" type="submit">Get notified</button>
+            </form>
+
+            <p id="status" class="status" aria-live="polite"></p>
+            <p class="fineprint">The future of GPS tool tracking and post theft recovery</p>
+          </div>
+        </div>
+
+        <div class="footer">
+          <div>© <span id="year"></span> OATHZ</div>
+          <div><a href="mailto:founder@oathz.com.au">founder@oathz.com.au</a></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const form = document.getElementById("notifyForm");
+      const emailEl = document.getElementById("email");
+      const statusEl = document.getElementById("status");
+      const btn = document.getElementById("submitBtn");
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      function setStatus(msg) {
+        statusEl.textContent = msg || "";
+      }
+
+      function isValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email).trim());
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const email = String(emailEl.value || "").trim().toLowerCase();
+        if (!isValidEmail(email)) {
+          setStatus("Please enter a valid email address.");
+          emailEl.focus();
+          return;
+        }
+
+        try {
+          btn.disabled = true;
+          btn.textContent = "Sending…";
+          setStatus("");
+
+          const res = await fetch(form.action, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json",
+            },
+            body: JSON.stringify({ email }),
+          });
+
+          if (res.ok) {
+            setStatus("✅ You’re on the list. Welcome.");
+            form.reset();
+          } else {
+            const data = await res.json().catch(() => ({}));
+            const msg =
+              (data && data.errors && data.errors[0] && data.errors[0].message) ||
+              "Sorry — something went wrong. Try again in a moment.";
+            setStatus(msg);
+          }
+        } catch (err) {
+          console.error(err);
+          setStatus("Sorry — something went wrong. Try again in a moment.");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Get notified";
+        }
+      });
+    </script>
+  </body>
+</html>
