@@ -120,6 +120,33 @@
         text-align: center;
       }
 
+      .demo-link {
+        display: flex;
+        justify-self: center;
+        align-items: center;
+        justify-content: center;
+        width: min(100%, 370px);
+        min-height: 56px;
+        padding: 16px 22px;
+        border-radius: 14px;
+        background: #d8ef9b;
+        color: #17200c;
+        font-size: clamp(16px, 2.3vw, 18px);
+        font-weight: 750;
+        line-height: 1.35;
+        text-align: center;
+      }
+
+      .demo-link:hover {
+        background: #e6f6bb;
+        text-decoration: none;
+      }
+
+      .demo-link:focus-visible {
+        outline: 2px solid #d8ef9b;
+        outline-offset: 4px;
+      }
+
       .sub {
         margin: 0;
         font-size: 15px;
@@ -240,6 +267,9 @@
             </div>
 
             <h1><strong>A Revolution in Tool Security is Coming.</strong></h1>
+            <a class="demo-link" href="https://trackblock.oathz.com.au/?store=oathz-homepage">
+              TrackBlock - watch the demo here
+            </a>
             <p class="sub">
               Subscribe for early access to the launch of TRACKBLOCK.
             </p>
